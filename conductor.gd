@@ -1,6 +1,6 @@
 extends AudioStreamPlayer
 
-@export var bpm = 120
+@export var bpm = 60
 
 var beat := 0.0
 

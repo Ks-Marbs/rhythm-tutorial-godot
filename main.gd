@@ -1,10 +1,10 @@
 extends Node2D
 
 var notes = [
-	[2, 7],
-	[3, 8],
-	[4, 9],
-	[5, 10]
+	[16,20,24,24.5,28,30,32,32.3333,32.6666,36,38.3333,38.6666,40,40.25,40.50000,40.75,44.00,45.00,46.00,47.00,48,48.375,48.75,52.000,54],                                         
+	[17,22,25,25.5,28.5,30.5,33,33.3333,33.6666,36.3333,36.6666,38,41,41.25,41.5,41.75,44.25,45.25,46.25,47.25,49,49.375,49.75,52.375,53.750,54.375,55.750],
+	[18,21,26,26.5,29.5,31.5,34,34.3333,34.6666,37.3333,37.6666,39,42,42.25,42.5,42.75,44.50,45.50,46.50,47.50,50,50.375,50.75,52.750,53.375,54.750,55.375],
+	[19,23,27,27.5,29,31,35,35.3333,35.6666,37,39.3333,39.6666,43,43.25,43.50000,43.75,44.75,45.75,46.75,47.75,51,51.375,51.75,53.000,55]
 ]
 
 var score := 0
@@ -31,25 +31,36 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	for i in 5:
-		var start = Vector2(100 * i + 200, 0)
-		var end = Vector2(100 * i + 200, 720)
+		var start = Vector2(100 * i + 400, 0)
+		var end = Vector2(100 * i + 400, 720)
 		draw_line(start, end, Color.WHITE)
 		if i < 4:
-			var label_pos = Vector2(100 * (i+0.5) + 200, 620 + 30)
+			var label_pos = Vector2(100 * (i+0.5) + 400, 620 + 30)
 			draw_string(ThemeDB.fallback_font, label_pos, str(i+1), HORIZONTAL_ALIGNMENT_CENTER)
 	
-	var judge_start = Vector2(200, 620)
-	var judge_end = Vector2(100 * 4 + 200, 620)
+	var judge_start = Vector2(400, 620)
+	var judge_end = Vector2(100 * 4 + 400, 620)
 	draw_line(judge_start, judge_end, Color.WHITE)
+	for k in 5:
+		draw_line(judge_start+Vector2(0,k*-150), judge_end+Vector2(0,k*-150), Color(1.0, 1.0, 1.0, 0.631))
+	
 	
 	for i in 4:
 		for note in notes[i]:
-			var y = 620 + 100 * ($Conductor.beat - note)
-			var start = Vector2(100 * i + 200, y)
-			var end = Vector2(100 * (i+1) + 200, y)
-			draw_line(start, end, Color.WHITE, 5)
+			var y = 620 + 150 * ($Conductor.beat - note)
+			var start = Vector2(100 * i + 400, y)
+			var end = Vector2(100 * (i+1) + 400, y)
+			match i:
+				0:
+					draw_line(start, end, Color.DARK_RED, 5)
+				1:
+					draw_line(start, end, Color.YELLOW, 5)
+				2:
+					draw_line(start, end, Color.GREEN, 5)
+				3:
+					draw_line(start, end, Color.BLUE, 5)
 	
-	draw_string(ThemeDB.fallback_font, Vector2(60, 60), "Score: " + str(score))
+	draw_string(ThemeDB.fallback_font, Vector2(60, 60), "Score: " + str(score), HORIZONTAL_ALIGNMENT_LEFT, -1, 45)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
